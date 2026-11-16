@@ -5,13 +5,11 @@ import java.util.ArrayList;
 
 public class SaveFlashcards {
     private static final String PATH = "./src/main/java/nihongodex/saves/Flashcards.ngd";
+
     public static void save(){
         File f = new File(PATH);
-
-                    ArrayList<Flashcard> a = FlashcardBuilder.getListe();
-                    a.add(new Flashcard("test", "test", "test", 0));
-                    FlashcardBuilder.setListe(a);
         f.delete();
+
         try{
             f.createNewFile();
         } catch(Exception e)
@@ -33,8 +31,11 @@ public class SaveFlashcards {
         }
     }
 
-    public static void load(){
+    public static void load() throws FileNotFoundException {
         File f = new File(PATH);
+        if(!f.exists()){
+            throw new FileNotFoundException();
+        }
 
         try(ObjectInputStream ois = new ObjectInputStream(new FileInputStream(f))){
             ArrayList<Flashcard> tempListe = (ArrayList<Flashcard>) ois.readObject();
@@ -42,6 +43,16 @@ public class SaveFlashcards {
             System.out.println("Sauvegarde chargée!");
         } catch(IOException | ClassNotFoundException e){
             e.printStackTrace();
+        }
+    }
+
+    public static void delete(){
+        File f = new File(PATH);
+        if(f.exists()){
+            f.delete();
+            IO.println("Sauvegarde supprimée.");
+        } else {
+            IO.println("Pas de sauvegarde à supprimer.");
         }
     }
 

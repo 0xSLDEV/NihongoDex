@@ -13,7 +13,9 @@ public class Display {
                 2) Enregistrer les Flashcard
                 3) Charger les Flashcard
                 4) Créer une nouvelle Flashcard
-                5) Quitter
+                5) Supprimer la sauvegarde
+                
+                6) Quitter
                 """);
     }
 }

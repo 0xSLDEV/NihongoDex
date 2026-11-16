@@ -1,6 +1,7 @@
 package nihongodex.engine;
 
 import java.awt.*;
+import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 public class MenuActions {
@@ -26,7 +27,11 @@ public class MenuActions {
                 yield true;
             }
             case (3) -> {
-                SaveFlashcards.load();
+                try {
+                    SaveFlashcards.load();
+                } catch(FileNotFoundException e){
+                    IO.println("Aucune sauvegarde existante.");
+                }
                 yield true;
             }
             case (4) -> {
@@ -37,7 +42,11 @@ public class MenuActions {
                 IO.println("Flashcard créée!");
                 yield true;
             }
-            case (5) -> false;
+            case (5) -> {
+                SaveFlashcards.delete();
+                yield true;
+            }
+            case (6) -> false;
             default -> {
                 System.out.println("Option inconnue, veuillez entrer le numéro d'une action valide.");
                 yield true;

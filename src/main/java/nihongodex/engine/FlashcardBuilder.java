@@ -1,13 +1,18 @@
 package nihongodex.engine;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 public class FlashcardBuilder {
     private static ArrayList<Flashcard> liste;
+    private static ArrayList<Kana> listeHiragana;
+    private static ArrayList<Kana> listeKatakana;
 
     public static ArrayList<Flashcard> getListe() {
         return liste;
     }
+    public static ArrayList<Kana> getListeHiragana() { return listeHiragana; }
+    public static ArrayList<Kana> getListeKatakana() { return listeKatakana; }
 
     public static void setListe(ArrayList<Flashcard> liste){
         FlashcardBuilder.liste = liste;
