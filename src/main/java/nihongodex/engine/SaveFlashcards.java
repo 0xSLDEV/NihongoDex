@@ -18,8 +18,6 @@ public class SaveFlashcards {
         }
 
         try(ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(f))){
-
-
             oos.writeObject(FlashcardBuilder.getListe());
             if(f.exists()){
                 System.out.println("Fichier sauvegardé!");

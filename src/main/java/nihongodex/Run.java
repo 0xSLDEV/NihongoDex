@@ -1,19 +1,13 @@
 package nihongodex;
 
-import nihongodex.engine.FlashcardBuilder;
-import nihongodex.engine.MenuActions;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+import nihongodex.view.MainWindow;
 
-import java.util.Scanner;
-
-public class Run {
-    static void main(){
-        FlashcardBuilder.init();
-
-        try(Scanner sc = new Scanner(System.in)){
-            boolean keepLoop;
-            do{
-                keepLoop = MenuActions.demanderAction(sc);
-            } while(keepLoop);
-        }
+public class Run extends Application {
+    public void start(Stage stage){
+        MainWindow main = new MainWindow(stage);
     }
 }

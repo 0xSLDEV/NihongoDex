@@ -10,13 +10,4 @@ public class Word {
         this.translation = translation;
         this.romaji = romaji;
     }
-
-    public Word generateRandomWord(int start, int end){
-        String content = "";
-        String romaji = "";
-
-        for(int cpt = start; cpt < end; cpt++){
-
-        }
-    }
 }
