@@ -12,12 +12,9 @@ public class MainWindow {
     public MainWindow(Stage stage){
         VBox mainBox = new VBox();
         mainBox.setAlignment(Pos.CENTER);
-        
-
 
         Label bvn = new Label("Bienvenue");
         Label question = new Label("Que voulez-vous faire?");
-
 
         Button create = new Button("Créer une flashcard");
         Button view = new Button("Voir mon jeu de cartes");
@@ -33,7 +30,7 @@ public class MainWindow {
         mainBox.getChildren().addAll(bvn, question, create, view, vueHorizontale);
 
         Scene scene = new Scene(mainBox, 1600, 900);
-        scene.getStylesheets().add("style.css");
+        scene.getStylesheets().add(MainWindow.class.getResource("style.css").toExternalForm());
 
         stage.setScene(scene);
         stage.setTitle("NihongoDex v0.0.1");
