@@ -1,17 +1,17 @@
-package nihongodex.engine;
+package nihongodex.engine.characters;
 
 public class Kana implements Character{
-    private final String symbol;
+    private final char symbol;
     private final String romaji;
     private final boolean canBeSmall;
 
-    public Kana(String symbol, String romaji, Boolean canBeSmall){
+    public Kana(char symbol, String romaji, Boolean canBeSmall){
         this.symbol = symbol;
         this.romaji = romaji;
         this.canBeSmall = canBeSmall;
     }
 
-    public String getSymbol(){
+    public char getSymbol(){
         return this.symbol;
     }
     public String getRomaji(){

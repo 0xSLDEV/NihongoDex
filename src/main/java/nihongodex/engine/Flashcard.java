@@ -22,16 +22,6 @@ public class Flashcard implements Serializable {
         return "Flashcard [ " + this.japanese + " -> " + this.romaji + " -> " + this.french + "; " + this.repetitions + " fois]\n";
     }
 
-    public static Flashcard createFlashcard(Scanner sc){
-        IO.print("Veuillez entrer le mot en kanji/kana: ");
-        String japanese = sc.nextLine();
-        IO.print("Veuillez entrer la transcription en romaji: ");
-        String romaji = sc.nextLine();
-        IO.print("Veuillez entrer la traduction en français: ");
-        String french = sc.nextLine();
-        return new Flashcard(japanese, romaji, french, 0);
-    }
-
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;

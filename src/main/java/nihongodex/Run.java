@@ -8,6 +8,6 @@ import nihongodex.view.MainWindow;
 
 public class Run extends Application {
     public void start(Stage stage){
-        MainWindow main = new MainWindow(stage);
+        new MainWindow(stage);
     }
 }

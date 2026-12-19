@@ -1,12 +1,12 @@
-package nihongodex.engine;
+package nihongodex.engine.characters;
 
 import java.util.ArrayList;
 
 public class Kanji implements Character {
     private final ArrayList<String> lectures;
-    private final String character;
+    private final char character;
 
-    public Kanji(String lecture, String signe){
+    public Kanji(String lecture, char signe){
         this.lectures = new ArrayList<>();
         this.lectures.add(lecture);
         this.character = signe;
@@ -16,7 +16,7 @@ public class Kanji implements Character {
         this.lectures.add(lecture);
     }
 
-    public String getSymbol(){
+    public char getSymbol(){
         return this.character;
     }
 }

@@ -1,4 +1,4 @@
-package nihongodex.engine;
+package nihongodex.engine.characters;
 
 public class Word {
     private String word;
