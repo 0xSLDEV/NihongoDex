@@ -26,4 +26,9 @@ public class vueController {
     public void clicCreate() {
 
     }
+
+    public void clicLoad() {
+        fm.load();
+        fm.notifyObservers();
+    }
 }

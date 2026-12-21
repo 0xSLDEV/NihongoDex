@@ -2,43 +2,45 @@ package nihongodex.view;
 
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.HBox;
+import javafx.scene.control.Menu;
+import javafx.scene.control.MenuBar;
+import javafx.scene.control.MenuItem;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import nihongodex.controller.vueController;
+import nihongodex.engine.Flashcard;
+
+import java.util.List;
 
 public class MainWindow implements VueObservable {
 
     private vueController c;
+    private VBox flashcardBox;
 
     public MainWindow(Stage stage){
         c = vueController.getControllerInstance();
         c.abonner(this);
         VBox mainBox = new VBox();
-        mainBox.setAlignment(Pos.CENTER);
+        mainBox.setAlignment(Pos.TOP_CENTER);
 
-        Label bvn = new Label("Bienvenue");
-        Label question = new Label("Que voulez-vous faire?");
+        MenuBar barre = new MenuBar();
 
-        Button create = new Button("Créer une flashcard");
-        create.setOnAction(e -> {
-            c.clicCreate();
+        Menu menuFlashcard = new Menu("Flashcards");
+
+        MenuItem itemCreate = new MenuItem("Créer une flashcard");
+        MenuItem itemLoad = new MenuItem("Charger un paquet");
+        itemLoad.setOnAction(e -> {
+            c.clicLoad();
         });
-        Button view = new Button("Voir mon jeu de cartes");
 
-        create.getStyleClass().add("button");
-        mainBox.getStyleClass().add("background");
+        flashcardBox = new VBox();
 
-        HBox vueHorizontale = new HBox();
-        vueHorizontale.setAlignment(Pos.CENTER);
-        Button save = new Button("Sauvegarder");
-        Button load = new Button("Charger");
+        menuFlashcard.getItems().addAll(itemCreate, itemLoad);
+        barre.getMenus().add(menuFlashcard);
 
-        vueHorizontale.getChildren().addAll(save, load);
-        mainBox.getChildren().addAll(bvn, question, create, view, vueHorizontale);
-
+        mainBox.getChildren().addAll(barre, flashcardBox);
         Scene scene = new Scene(mainBox, 1000, 500);
         scene.getStylesheets().add(MainWindow.class.getResource("style.css").toExternalForm());
 
@@ -47,6 +49,12 @@ public class MainWindow implements VueObservable {
         stage.show();
     }
 
-    @Override
-    public void update() {}
+    public void update(List<Flashcard> cardList) {
+        flashcardBox.getChildren().clear();
+        for(Flashcard f: cardList){
+            Label l = new Label(f.toString() + "\n");
+            l.setFont(new Font(15));
+            flashcardBox.getChildren().add(l);
+        }
+    }
 }

@@ -1,7 +1,9 @@
 package nihongodex.engine;
 
+import javafx.stage.FileChooser;
 import nihongodex.view.VueObservable;
 
+import javax.swing.*;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,7 +25,7 @@ public class FlashcardManager {
         listeAbonnes.remove(vue);
     }
     public void notifyObservers(){
-        for(VueObservable vue: listeAbonnes){ vue.update(); }
+        for(VueObservable vue: listeAbonnes){ vue.update(this.getListe()); }
     }
 
     public void setListe(ArrayList<Flashcard> tempListe) {
@@ -56,11 +58,13 @@ public class FlashcardManager {
         }
     }
 
-    public void load() throws FileNotFoundException {
-        File f = new File(this.PATH);
-        if(!f.exists()){
-            throw new FileNotFoundException();
-        }
+    public void load() {
+        FileChooser fc = new FileChooser();
+        fc.setTitle("Charger un paquet");
+        fc.getExtensionFilters().add(new FileChooser.ExtensionFilter("Paquets NihongoDex", "*.ngd"));
+
+        File f = fc.showOpenDialog(null);
+        if(f == null) return;
 
         try(ObjectInputStream ois = new ObjectInputStream(new FileInputStream(f))){
             ArrayList<Flashcard> tempListe = (ArrayList<Flashcard>) ois.readObject();
