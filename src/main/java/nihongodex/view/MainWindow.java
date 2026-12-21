@@ -28,8 +28,10 @@ public class MainWindow implements VueObservable {
         MenuBar barre = new MenuBar();
 
         Menu menuFlashcard = new Menu("Flashcards");
+        Menu menuPaquet = new Menu("Paquet");
 
         MenuItem itemCreate = new MenuItem("Créer une flashcard");
+
         MenuItem itemLoad = new MenuItem("Charger un paquet");
         itemLoad.setOnAction(e -> {
             c.clicLoad();
@@ -37,8 +39,10 @@ public class MainWindow implements VueObservable {
 
         flashcardBox = new VBox();
 
-        menuFlashcard.getItems().addAll(itemCreate, itemLoad);
-        barre.getMenus().add(menuFlashcard);
+        menuFlashcard.getItems().add(itemCreate);
+        menuPaquet.getItems().add(itemLoad);
+
+        barre.getMenus().addAll(menuFlashcard, menuPaquet);
 
         mainBox.getChildren().addAll(barre, flashcardBox);
         Scene scene = new Scene(mainBox, 1000, 500);
