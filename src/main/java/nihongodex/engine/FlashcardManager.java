@@ -1,6 +1,5 @@
 package nihongodex.engine;
 
-import javafx.stage.FileChooser;
 import nihongodex.view.VueObservable;
 
 import javax.swing.*;
@@ -38,10 +37,8 @@ public class FlashcardManager {
         return true;
     }
 
-    public void save(){
-        File f = new File(this.PATH);
+    public void save(File f){
         f.delete();
-
         try{
             f.createNewFile();
         } catch(Exception e) {e.printStackTrace();}
@@ -58,12 +55,7 @@ public class FlashcardManager {
         }
     }
 
-    public void load() {
-        FileChooser fc = new FileChooser();
-        fc.setTitle("Charger un paquet");
-        fc.getExtensionFilters().add(new FileChooser.ExtensionFilter("Paquets NihongoDex", "*.ngd"));
-
-        File f = fc.showOpenDialog(null);
+    public void load(File f) {
         if(f == null) {
             IO.println("null détecté, sortie");
             return;

@@ -5,6 +5,8 @@ import nihongodex.engine.FlashcardManager;
 import nihongodex.view.CreateFlashcardWindow;
 import nihongodex.view.VueObservable;
 
+import java.io.File;
+
 public class vueController {
     private static vueController c;
     private static final FlashcardManager fm = new FlashcardManager();
@@ -34,12 +36,16 @@ public class vueController {
         notifyObservers();
     }
 
-    public void clicLoad() {
-        fm.load();
+    public void clicLoad(File f) {
+        fm.load(f);
         notifyObservers();
     }
 
     public void notifyObservers(){
         fm.notifyObservers();
+    }
+
+    public void clicExport(File f) {
+        fm.save(f);
     }
 }

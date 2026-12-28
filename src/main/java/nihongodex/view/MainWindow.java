@@ -8,6 +8,7 @@ import javafx.scene.control.MenuBar;
 import javafx.scene.control.MenuItem;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import nihongodex.controller.vueController;
 import nihongodex.engine.Flashcard;
@@ -41,13 +42,24 @@ public class MainWindow implements VueObservable {
 
         MenuItem itemLoad = new MenuItem("Charger un paquet");
         itemLoad.setOnAction(e -> {
-            c.clicLoad();
+            FileChooser fc = new FileChooser();
+            fc.setTitle("Charger un paquet");
+            fc.getExtensionFilters().add(new FileChooser.ExtensionFilter("Paquets NihongoDex", "*.ngd"));
+            c.clicLoad(fc.showOpenDialog(null));
+        });
+        MenuItem itemExport = new MenuItem("Exporter un paquet");
+        itemExport.setOnAction(e -> {
+            FileChooser fc = new FileChooser();
+            fc.setTitle("Exporter un paquet");
+            fc.getExtensionFilters().add(new FileChooser.ExtensionFilter("Paquets NihongoDex", "*.ngd"));
+
+            c.clicExport(fc.showSaveDialog(null));
         });
 
         flashcardBox = new VBox();
 
         menuFlashcard.getItems().add(itemCreate);
-        menuPaquet.getItems().add(itemLoad);
+        menuPaquet.getItems().addAll(itemLoad, itemExport);
 
         barre.getMenus().addAll(menuFlashcard, menuPaquet);
 
