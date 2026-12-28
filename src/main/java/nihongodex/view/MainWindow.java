@@ -48,6 +48,8 @@ public class MainWindow implements VueObservable {
         Scene scene = new Scene(mainBox, 1000, 500);
         scene.getStylesheets().add(MainWindow.class.getResource("style.css").toExternalForm());
 
+
+
         stage.setScene(scene);
         stage.setTitle("NihongoDex v0.0.1");
         stage.show();
