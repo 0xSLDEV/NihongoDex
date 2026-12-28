@@ -1,7 +1,6 @@
 package nihongodex.engine;
 
-import com.moji4j.MojiConverter;
-import com.moji4j.MojiDetector;
+import java.lang.Character;
 import nihongodex.engine.characters.Kana;
 
 import java.util.ArrayList;
@@ -23,7 +22,7 @@ public class Factory {
         return new Flashcard(japanese, romaji, french, 0);
     }
 
-    private static boolean needsKana(String input){
+    public static boolean needsKana(String input){
         char[] inputTab = input.toCharArray();
         for(char c: inputTab){
             if(Character.UnicodeBlock.of(c) == Character.UnicodeBlock.CJK_UNIFIED_IDEOGRAPHS) return true;

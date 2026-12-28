@@ -64,7 +64,10 @@ public class FlashcardManager {
         fc.getExtensionFilters().add(new FileChooser.ExtensionFilter("Paquets NihongoDex", "*.ngd"));
 
         File f = fc.showOpenDialog(null);
-        if(f == null) return;
+        if(f == null) {
+            IO.println("null détecté, sortie");
+            return;
+        }
 
         try(ObjectInputStream ois = new ObjectInputStream(new FileInputStream(f))){
             ArrayList<Flashcard> tempListe = (ArrayList<Flashcard>) ois.readObject();

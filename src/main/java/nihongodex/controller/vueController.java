@@ -1,6 +1,8 @@
 package nihongodex.controller;
 
+import nihongodex.engine.Flashcard;
 import nihongodex.engine.FlashcardManager;
+import nihongodex.view.CreateFlashcardWindow;
 import nihongodex.view.VueObservable;
 
 public class vueController {
@@ -24,11 +26,20 @@ public class vueController {
     }
 
     public void clicCreate() {
+        new CreateFlashcardWindow();
+    }
 
+    public void clicCreateConfirmer(String kanji, String kana, String romaji, String french){
+        fm.addFlashcard(new Flashcard(kanji, kana, romaji, french));
+        notifyObservers();
     }
 
     public void clicLoad() {
         fm.load();
+        notifyObservers();
+    }
+
+    public void notifyObservers(){
         fm.notifyObservers();
     }
 }

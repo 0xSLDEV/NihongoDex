@@ -20,6 +20,10 @@ public class MainWindow implements VueObservable {
     private VBox flashcardBox;
 
     public MainWindow(Stage stage){
+        System.setOut(new java.io.PrintStream(System.out, true, java.nio.charset.StandardCharsets.UTF_8));
+        System.setErr(new java.io.PrintStream(System.err, true, java.nio.charset.StandardCharsets.UTF_8));
+
+
         c = vueController.getControllerInstance();
         c.abonner(this);
         VBox mainBox = new VBox();
@@ -31,6 +35,9 @@ public class MainWindow implements VueObservable {
         Menu menuPaquet = new Menu("Paquet");
 
         MenuItem itemCreate = new MenuItem("Créer une flashcard");
+        itemCreate.setOnAction(e -> {
+            c.clicCreate();
+        });
 
         MenuItem itemLoad = new MenuItem("Charger un paquet");
         itemLoad.setOnAction(e -> {
@@ -48,7 +55,7 @@ public class MainWindow implements VueObservable {
         Scene scene = new Scene(mainBox, 1000, 500);
         scene.getStylesheets().add(MainWindow.class.getResource("style.css").toExternalForm());
 
-
+        c.notifyObservers();
 
         stage.setScene(scene);
         stage.setTitle("NihongoDex v0.0.1");
