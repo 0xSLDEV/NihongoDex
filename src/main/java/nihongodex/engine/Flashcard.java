@@ -29,6 +29,22 @@ public class Flashcard implements Serializable {
         this(japanese, kana, romaji, french, 0);
     }
 
+    public String getFrench() {
+        return french;
+    }
+    public String getRomaji() {
+        return romaji;
+    }
+    public String getKana() {
+        return kana;
+    }
+    public String getJapanese() {
+        return japanese;
+    }
+    public int getRepetitions() {
+        return repetitions;
+    }
+
     @Override
     public String toString() {
         return "Flashcard [ " + this.japanese + " (" + this.kana + ")" + this.romaji + " -> " + this.french + "; " + this.repetitions + " fois]\n";

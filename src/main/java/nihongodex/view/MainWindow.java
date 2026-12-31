@@ -6,19 +6,21 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuBar;
 import javafx.scene.control.MenuItem;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import nihongodex.controller.vueController;
 import nihongodex.engine.Flashcard;
 
+import javax.swing.*;
 import java.util.List;
 
 public class MainWindow implements VueObservable {
 
     private vueController c;
-    private VBox flashcardBox;
+    private FlowPane flashcardBox;
 
     public MainWindow(Stage stage){
         System.setOut(new java.io.PrintStream(System.out, true, java.nio.charset.StandardCharsets.UTF_8));
@@ -56,7 +58,9 @@ public class MainWindow implements VueObservable {
             c.clicExport(fc.showSaveDialog(null));
         });
 
-        flashcardBox = new VBox();
+        flashcardBox = new FlowPane();
+        flashcardBox.setHgap(2);
+        flashcardBox.setVgap(2);
 
         menuFlashcard.getItems().add(itemCreate);
         menuPaquet.getItems().addAll(itemLoad, itemExport);
@@ -76,10 +80,29 @@ public class MainWindow implements VueObservable {
 
     public void update(List<Flashcard> cardList) {
         flashcardBox.getChildren().clear();
+
         for(Flashcard f: cardList){
-            Label l = new Label(f.toString() + "\n");
-            l.setFont(new Font(15));
-            flashcardBox.getChildren().add(l);
+            VBox box = new VBox();
+            box.setAlignment(Pos.TOP_CENTER);
+            box.setBorder(new Border(new BorderStroke(
+                    Color.BLACK,
+                    BorderStrokeStyle.SOLID,
+                    new CornerRadii(5),
+                    new BorderWidths(1)
+
+            )));
+            Label kanjiWord = new Label(f.getJapanese());
+            Label kanaWord = null;
+            if(!f.getKana().isBlank()) kanaWord = new Label(f.getKana());
+            Label romajiWord = new Label(f.getRomaji());
+            Label frenchWord = new Label(f.getFrench());
+
+            kanjiWord.setFont(new Font(25));
+            box.getChildren().add(kanjiWord);
+            if(kanaWord != null) box.getChildren().add(kanaWord);
+            box.getChildren().addAll(romajiWord, frenchWord);
+
+            flashcardBox.getChildren().add(box);
         }
     }
 }

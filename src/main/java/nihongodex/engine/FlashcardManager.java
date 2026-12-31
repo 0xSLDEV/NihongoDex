@@ -9,7 +9,6 @@ import java.util.List;
 
 public class FlashcardManager {
     private ArrayList<Flashcard> listeCartes = Factory.initializeDefaultFlashcards();
-    private final String PATH = "./src/main/java/nihongodex/saves/Flashcards.ngd";
 
     private final List<VueObservable> listeAbonnes = new ArrayList<>();
 
@@ -29,6 +28,7 @@ public class FlashcardManager {
 
     public void setListe(ArrayList<Flashcard> tempListe) {
         this.listeCartes = tempListe;
+        notifyObservers();
     }
 
     public boolean addFlashcard(Flashcard f){
@@ -67,16 +67,6 @@ public class FlashcardManager {
             System.out.println("Sauvegarde chargée!");
         } catch(IOException | ClassNotFoundException e){
             e.printStackTrace();
-        }
-    }
-
-    public void delete(){
-        File f = new File(this.PATH);
-        if(f.exists()){
-            f.delete();
-            IO.println("Sauvegarde supprimée.");
-        } else {
-            IO.println("Pas de sauvegarde à supprimer.");
         }
     }
 }
